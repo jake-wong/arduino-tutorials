@@ -1,7 +1,7 @@
 uint8_t BIT_1 = 11;
 uint8_t BIT_2 = 10;
-uint8_t BIT_3 = 9;
-uint8_t BIT_4 = 8;
+uint8_t BIT_4 = 9;
+uint8_t BIT_8 = 8;
 
 int DELAY_TIME = 250;
 
@@ -26,8 +26,8 @@ void displayBit(uint8_t pin, int bit) {
 void displayBinary(int* binary) {
   displayBit(BIT_1, binary[0]);
   displayBit(BIT_2, binary[1]);
-  displayBit(BIT_3, binary[2]);
-  displayBit(BIT_4, binary[3]);
+  displayBit(BIT_4, binary[2]);
+  displayBit(BIT_8, binary[3]);
   delay(DELAY_TIME);
 }
 
