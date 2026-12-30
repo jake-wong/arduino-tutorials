@@ -1,39 +1,29 @@
-uint8_t BIT_1 = 8;
-uint8_t BIT_2 = 9;
-uint8_t BIT_3 = 10;
-uint8_t BIT_4 = 11;
+uint8_t BIT_1 = 11;
+uint8_t BIT_2 = 10;
+uint8_t BIT_3 = 9;
+uint8_t BIT_4 = 8;
 
 int DELAY_TIME = 250;
 
-String numbers[] = {
-  "0000",
-  "0001",
-  "0010",
-  "0011",
-  "0100",
-  "0101",
-  "0110",
-  "0111",
-  "1000",
-  "1001",
-  "1010",
-  "1011",
-  "1100",
-  "1101",
-  "1110",
-  "1111"
-};
+int* intTo4BitArray(int number) {
+  int* bits = malloc(4 * sizeof(int));
+  for (int i = 3; i >= 0; i--) {
+    bits[i] = (number >> i) & 1;
+  }
 
-void displayBit(uint8_t pin, char bit) {
-  if (bit == '1') {
+  return bits;
+}
+
+void displayBit(uint8_t pin, int bit) {
+  if (bit == 1) {
     digitalWrite(pin, HIGH);
   }
-  else if (bit == '0') {
+  else if (bit == 0) {
     digitalWrite(pin, LOW);
   }
 }
 
-void displayBinary(String binary) {
+void displayBinary(int* binary) {
   displayBit(BIT_1, binary[0]);
   displayBit(BIT_2, binary[1]);
   displayBit(BIT_3, binary[2]);
@@ -41,14 +31,20 @@ void displayBinary(String binary) {
   delay(DELAY_TIME);
 }
 
+void displayIntAsBinary(int number) {
+  int* bits;
+  bits = intTo4BitArray(number);
+  displayBinary(bits);
+}
+
 void clearDisplay() {
-  displayBinary("0000");
+  displayIntAsBinary(0);
   delay(DELAY_TIME);
 }
 
 void cycleBinary() {
   for (int i = 0; i < 16; i++) {
-    displayBinary(numbers[i]);
+    displayIntAsBinary(i);
     clearDisplay();
   }
 }
