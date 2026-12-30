@@ -2,7 +2,7 @@ uint8_t RED_PIN = 11;
 uint8_t GREEN_PIN = 12;
 uint8_t BLUE_PIN = 13;
 
-int BLINK_TIME = 500;
+int BLINK_TIME = 100;
 
 void blinkLED(uint8_t pin) {
   digitalWrite(pin, HIGH);
