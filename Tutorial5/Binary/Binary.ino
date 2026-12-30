@@ -52,8 +52,8 @@ void cycleBinary() {
 void setup() {
   pinMode(BIT_1, OUTPUT);
   pinMode(BIT_2, OUTPUT);
-  pinMode(BIT_3, OUTPUT);
   pinMode(BIT_4, OUTPUT);
+  pinMode(BIT_8, OUTPUT);
 }
 
 void loop() {
