@@ -7,8 +7,7 @@ void setBrightness(uint8_t pin, int val) {
   analogWrite(pin, val);
 }
 
-int* hexToIntArray(String hexcode) {
-  int* rgbValues = malloc(3 * (sizeof(int)));
+void hexToIntArray(String hexcode, int output[3]) {
   String redByte = hexcode.substring(0, 2);
   String greenByte = hexcode.substring(2, 4);
   String blueByte = hexcode.substring(4, 6);
@@ -16,15 +15,14 @@ int* hexToIntArray(String hexcode) {
   int greenBrightness = strtoul(greenByte.c_str(), nullptr, 16);
   int blueBrightness = strtoul(blueByte.c_str(), nullptr, 16);
 
-  rgbValues[0] = redBrightness;
-  rgbValues[1] = greenBrightness;
-  rgbValues[2] = blueBrightness;
-
-  return rgbValues;
+  output[0] = redBrightness;
+  output[1] = greenBrightness;
+  output[2] = blueBrightness;
 }
 
 void displayRGB(String hexcode) {
-  int* rgbValues = hexToIntArray(hexcode);
+  int rgbValues[3];
+  hexToIntArray(hexcode, rgbValues);
   setBrightness(RED_PIN, rgbValues[0]);
   setBrightness(GREEN_PIN, rgbValues[1]);
   setBrightness(BLUE_PIN, rgbValues[2]);
